@@ -66,7 +66,6 @@ export const clinic = {
     5: [["10:30", "14:00"], ["17:00", "21:00"]],
     6: [["10:30", "14:00"], ["17:00", "21:00"]],
   },
-  hoursNote: "Timings are subject to change. Please call ahead to confirm.",
 };
 
 export const navLinks = [

@@ -27,14 +27,21 @@ const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2
 // Smooth in-page jump. Ease-in-out with a distance-based duration, so long jumps don't crawl through
 // the last stretch (the site's ease-out scroll curve made them look like they stopped one item early).
 // A target with data-jump-show="<id>" also brings that element (e.g. a form) fully into view:
-// the page stops lower when needed, but never past that element's own top.
+// the page stops lower when needed so all of it fits. When the screen is too short for the whole
+// element, the page stops with the section's heading (eyebrow included) just under the header:
+// the title stays in view and as much of the element as possible shows below it.
 function scrollTarget(el) {
   let target = layoutTop(el) + HEADER_OFFSET;
   const show = el.dataset.jumpShow && document.getElementById(el.dataset.jumpShow);
   if (show) {
     const showTop = layoutTop(show);
     const needed = showTop + show.offsetHeight + 24 - window.innerHeight;
-    if (needed > target) target = Math.min(needed, showTop + HEADER_OFFSET - 16);
+    if (needed <= showTop + HEADER_OFFSET - 16) {
+      if (needed > target) target = needed;
+    } else {
+      const headBlock = el.querySelector("h1, h2")?.parentElement;
+      if (headBlock) target = Math.max(target, layoutTop(headBlock) + HEADER_OFFSET - 16);
+    }
   }
   return Math.max(0, target);
 }

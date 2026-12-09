@@ -177,7 +177,6 @@ export default function VisitInfo() {
                     );
                   })}
                 </ul>
-                <p className="mt-4 text-xs text-muted">{clinic.hoursNote}</p>
               </div>
             </div>
           </Reveal>

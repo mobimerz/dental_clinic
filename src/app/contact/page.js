@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "What are your timings?",
-    a: "Monday to Saturday, 10:30 AM – 2:00 PM and 5:00 PM – 9:00 PM. Sunday, 10:30 AM – 1:00 PM. Timings can change on holidays, so please call ahead to confirm.",
+    a: "Monday to Saturday, 10:30 AM – 2:00 PM and 5:00 PM – 9:00 PM. Sunday, 10:30 AM – 1:00 PM.",
   },
   {
     q: "Where exactly is the clinic?",
@@ -36,29 +36,31 @@ const faqs = [
   },
 ];
 
-// Clinic timings card for the right side of the banner.
+// Clinic timings card for the right side of the banner. Compact: each day sits beside its hours,
+// so the card stays short and the contact cards below reach the first screen.
 function TimingsCard() {
   return (
-    <div className="rounded-[2rem] bg-white p-6 shadow-lift ring-1 ring-line sm:p-8">
-      <div className="flex items-center gap-4">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-soft text-primary ring-1 ring-accent/60">
-          <Clock className="h-6 w-6" aria-hidden="true" />
+    <div className="rounded-[2rem] bg-white p-6 shadow-lift ring-1 ring-line">
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-soft text-primary ring-1 ring-accent/60">
+          <Clock className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h2 className="text-xl font-bold text-secondary">Clinic Timings</h2>
+        <h2 className="text-lg font-bold text-secondary">Clinic Timings</h2>
       </div>
-      <dl className="mt-6 divide-y divide-line">
+      <dl className="mt-4 divide-y divide-line">
         {clinic.hours.map(({ days, slots }) => (
-          <div key={days} className="py-4 first:pt-0 last:pb-0">
-            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{days}</dt>
-            {slots.map((slot) => (
-              <dd key={slot} className="mt-1.5 text-lg font-semibold text-secondary">
-                {slot}
-              </dd>
-            ))}
+          <div key={days} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+            <dt className="pt-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{days}</dt>
+            <dd className="text-right text-base font-semibold text-secondary">
+              {slots.map((slot) => (
+                <span key={slot} className="block">
+                  {slot}
+                </span>
+              ))}
+            </dd>
           </div>
         ))}
       </dl>
-      <p className="mt-5 text-sm text-muted">{clinic.hoursNote}</p>
     </div>
   );
 }
