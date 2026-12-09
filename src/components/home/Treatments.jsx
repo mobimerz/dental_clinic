@@ -47,10 +47,14 @@ function TreatmentCard({ t, i }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 [clip-path:circle(0%_at_var(--mx,50%)_var(--my,50%))] transition-[clip-path] duration-[900ms] ease-premium group-hover:[clip-path:circle(150%_at_var(--mx,50%)_var(--my,50%))]"
         >
+          {/* Eager, low priority: the mask above keeps it hidden until hover, so lazy loading
+              never fires and the bloom would open on an empty card. 4 small shared photos. */}
           <Image
             src={photo.src}
             alt=""
             fill
+            loading="eager"
+            fetchPriority="low"
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
             className="scale-125 object-cover opacity-[0.13] transition-transform duration-[1.4s] ease-premium group-hover:scale-100"
           />
